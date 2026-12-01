@@ -9,4 +9,6 @@ if output.exists():
 output.mkdir()
 for name in ('index.html', 'styles.css'):
     shutil.copy2(root / name, output / name)
-shutil.copytree(root / 'assets', output / 'assets', dirs_exist_ok=True)
+# The unretouched original stays in the repository for reference but is not published.
+shutil.copytree(root / 'assets', output / 'assets', dirs_exist_ok=True,
+                ignore=shutil.ignore_patterns('alpine-hero.webp'))
